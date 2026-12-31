@@ -44,7 +44,7 @@ Rooms, spaces, group enquiries, memberships and online payment do not exist yet.
 |---|---|
 | `room_types`, `rooms` | What guests choose, and the physical units staff assign |
 | `room_bookings` | Dates, guest, unit, **price at time of booking**, status, payment status |
-| `spaces` | Sellable options: Restaurant, Lounge, Both, Both + beachfront |
+| `spaces` | Sellable options: Restaurant tent, Lounge tent, Both, Both + beachfront |
 | `space_areas`, `space_space_area` | Physical areas each option uses |
 | `space_bookings` | Same shape as room bookings |
 | `group_enquiries`, `quotes` | Group form, then staff quote and payment link |
@@ -67,10 +67,11 @@ Controllers, admin buttons, callbacks and webhooks call these. They never carry 
 ## 5. Booking rules
 
 - Check-in day is taken; check-out day is free.
-- "Both" uses Restaurant **and** Lounge. Booking any option blocks every option that shares an area.
+- There are two tents. Each can be booked alone. "Both" uses the Restaurant tent **and** the Lounge tent. Booking any option blocks every option that shares an area.
 - A guest at checkout holds the dates for a short time. The hold then expires by itself.
 - Final availability check and save happen in one database transaction with row locks.
 - **Full payment confirms a booking.** Paid but no longer free: staff review and alert, never a silent confirm or silent loss.
+- Active members get 20% off tent bookings. The server checks the membership; discounts do not stack. Eligible tiers are awaiting the owner's decision.
 - Save the price on the booking. A later price change must not alter it.
 - Use the Africa/Lagos date for "today".
 
