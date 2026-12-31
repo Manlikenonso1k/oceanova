@@ -31,13 +31,13 @@ Route::get('/tents', [SpaceBookingController::class, 'index'])->name('tents');
 Route::get('/groups', [GroupEnquiryController::class, 'create'])->name('groups');
 Route::get('/membership', [MembershipController::class, 'index'])->name('membership');
 
-Route::middleware('throttle:60,1')->group(function (): void {
+Route::middleware('throttle:60,1,prices')->group(function (): void {
     Route::get('/price/room', [RoomBookingController::class, 'price'])->name('price.room');
     Route::get('/price/tent', [SpaceBookingController::class, 'price'])->name('price.tent');
     Route::get('/calendar/{type}/{slug}', CalendarController::class)->whereIn('type', ['room', 'tent'])->name('calendar');
 });
 
-Route::middleware('throttle:10,1')->group(function (): void {
+Route::middleware('throttle:10,1,forms')->group(function (): void {
     Route::post('/booking', [BookingController::class, 'store'])->name('booking.store');
     Route::post('/newsletter/subscribe', [NewsletterController::class, 'store'])->name('newsletter.subscribe');
     Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');

@@ -1,13 +1,8 @@
 import { defineConfig } from 'vite';
 import laravel from 'laravel-vite-plugin';
-import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-    plugins: [
-        laravel({
-            input: ['resources/css/app.css', 'resources/js/app.js'],
-            refresh: true,
-        }),
-        tailwindcss(),
-    ],
+    plugins: [laravel({ input: ['resources/css/site.css', 'resources/js/site.js'], refresh: true })],
+    // three.js is large, and only the home page downloads it.
+    build: { chunkSizeWarningLimit: 900 },
 });

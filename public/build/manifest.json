@@ -1,0 +1,42 @@
+{
+  "node_modules/@fontsource-variable/hanken-grotesk/files/hanken-grotesk-cyrillic-ext-wght-normal.woff2": {
+    "file": "assets/hanken-grotesk-cyrillic-ext-wght-normal-D2edcKhE.woff2",
+    "src": "node_modules/@fontsource-variable/hanken-grotesk/files/hanken-grotesk-cyrillic-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/hanken-grotesk/files/hanken-grotesk-extra-wght-normal.woff2": {
+    "file": "assets/hanken-grotesk-extra-wght-normal-D_Vf3x3I.woff2",
+    "src": "node_modules/@fontsource-variable/hanken-grotesk/files/hanken-grotesk-extra-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-ext-wght-normal.woff2": {
+    "file": "assets/hanken-grotesk-latin-ext-wght-normal-CM0AwDrY.woff2",
+    "src": "node_modules/@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2": {
+    "file": "assets/hanken-grotesk-latin-wght-normal-BBq6WAQ2.woff2",
+    "src": "node_modules/@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/hanken-grotesk/files/hanken-grotesk-vietnamese-wght-normal.woff2": {
+    "file": "assets/hanken-grotesk-vietnamese-wght-normal-pcuEjCY6.woff2",
+    "src": "node_modules/@fontsource-variable/hanken-grotesk/files/hanken-grotesk-vietnamese-wght-normal.woff2"
+  },
+  "resources/css/site.css": {
+    "file": "assets/site-BttRtFDC.css",
+    "src": "resources/css/site.css",
+    "isEntry": true
+  },
+  "resources/js/site.js": {
+    "file": "assets/site-pa25mJnW.js",
+    "name": "site",
+    "src": "resources/js/site.js",
+    "isEntry": true,
+    "dynamicImports": [
+      "resources/js/tour/index.js"
+    ]
+  },
+  "resources/js/tour/index.js": {
+    "file": "assets/tour-BbsHkOVu.js",
+    "name": "tour",
+    "src": "resources/js/tour/index.js",
+    "isDynamicEntry": true
+  }
+}

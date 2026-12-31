@@ -24,6 +24,18 @@ class MembershipPlan extends Model
         $query->where('is_active', true)->orderBy('sort_order')->orderBy('id');
     }
 
+    /** The member discount across tiers, such as "20%" or "5% to 10%". Null when no tier has one. */
+    public static function discountText(string $column): ?string
+    {
+        $values = static::query()->onSale()->pluck($column)->filter()->sort()->values();
+
+        return match (true) {
+            $values->isEmpty() => null,
+            $values->first() === $values->last() => $values->first().'%',
+            default => $values->first().'% to '.$values->last().'%',
+        };
+    }
+
     public function visitsText(): string
     {
         return $this->monthly_visits === null ? 'Unlimited visits' : $this->monthly_visits.' visits a month';
