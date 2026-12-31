@@ -40,7 +40,8 @@ jobs:
           for name in HOST USERNAME SSH_KEY PORT DEPLOY_PATH; do
             if [ -n "${!name}" ]; then echo "$name: set"; else echo "$name: MISSING"; missing=1; fi
           done
-          exit $missing
+          # DEPLOY_PATH may be missing: the next step then looks for the folder.
+          [ -n "$HOST" ] && [ -n "$USERNAME" ] && [ -n "$SSH_KEY" ]
       - name: Look at the server
         uses: appleboy/ssh-action@v1
         env:
@@ -53,7 +54,18 @@ jobs:
           envs: DEPLOY_PATH
           script: |
             echo "connected: yes"
-            cd "$DEPLOY_PATH" 2>/dev/null || { echo "folder found: NO"; exit 1; }
+            if [ -z "$DEPLOY_PATH" ]; then
+              count=0
+              for artisan in ~/domains/*/artisan ~/domains/*/*/artisan ~/public_html/artisan ~/*/artisan; do
+                [ -f "$artisan" ] || continue
+                folder=$(dirname "$artisan")
+                git -C "$folder" remote get-url origin 2>/dev/null | grep -qi oceanova || continue
+                count=$((count + 1)); DEPLOY_PATH=$folder
+              done
+              echo "oceanova folders found by searching: $count"
+              case "$DEPLOY_PATH" in */public_html) echo "it is the site public_html folder: yes";; esac
+            fi
+            [ -n "$DEPLOY_PATH" ] && cd "$DEPLOY_PATH" 2>/dev/null || { echo "folder found: NO"; exit 1; }
             echo "folder found: yes"
             yes_no() { if "$@" >/dev/null 2>&1; then echo yes; else echo NO; fi; }
             echo "laravel app: $(yes_no test -f artisan)"
