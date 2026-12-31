@@ -1,4 +1,52 @@
 {
+  "node_modules/@fontsource-variable/cormorant-garamond/files/cormorant-garamond-cyrillic-ext-wght-italic.woff2": {
+    "file": "assets/cormorant-garamond-cyrillic-ext-wght-italic-BDYX9epo.woff2",
+    "src": "node_modules/@fontsource-variable/cormorant-garamond/files/cormorant-garamond-cyrillic-ext-wght-italic.woff2"
+  },
+  "node_modules/@fontsource-variable/cormorant-garamond/files/cormorant-garamond-cyrillic-ext-wght-normal.woff2": {
+    "file": "assets/cormorant-garamond-cyrillic-ext-wght-normal-NFjMWNDz.woff2",
+    "src": "node_modules/@fontsource-variable/cormorant-garamond/files/cormorant-garamond-cyrillic-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/cormorant-garamond/files/cormorant-garamond-cyrillic-wght-italic.woff2": {
+    "file": "assets/cormorant-garamond-cyrillic-wght-italic-Cl1sUfY_.woff2",
+    "src": "node_modules/@fontsource-variable/cormorant-garamond/files/cormorant-garamond-cyrillic-wght-italic.woff2"
+  },
+  "node_modules/@fontsource-variable/cormorant-garamond/files/cormorant-garamond-cyrillic-wght-normal.woff2": {
+    "file": "assets/cormorant-garamond-cyrillic-wght-normal-kmZ2-9TG.woff2",
+    "src": "node_modules/@fontsource-variable/cormorant-garamond/files/cormorant-garamond-cyrillic-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/cormorant-garamond/files/cormorant-garamond-extra-wght-italic.woff2": {
+    "file": "assets/cormorant-garamond-extra-wght-italic-tml5gJT4.woff2",
+    "src": "node_modules/@fontsource-variable/cormorant-garamond/files/cormorant-garamond-extra-wght-italic.woff2"
+  },
+  "node_modules/@fontsource-variable/cormorant-garamond/files/cormorant-garamond-extra-wght-normal.woff2": {
+    "file": "assets/cormorant-garamond-extra-wght-normal-D5YtIoCQ.woff2",
+    "src": "node_modules/@fontsource-variable/cormorant-garamond/files/cormorant-garamond-extra-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-ext-wght-italic.woff2": {
+    "file": "assets/cormorant-garamond-latin-ext-wght-italic-BMPGftdW.woff2",
+    "src": "node_modules/@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-ext-wght-italic.woff2"
+  },
+  "node_modules/@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-ext-wght-normal.woff2": {
+    "file": "assets/cormorant-garamond-latin-ext-wght-normal-CmA9x0_F.woff2",
+    "src": "node_modules/@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-italic.woff2": {
+    "file": "assets/cormorant-garamond-latin-wght-italic-DhNJdxa4.woff2",
+    "src": "node_modules/@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-italic.woff2"
+  },
+  "node_modules/@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-normal.woff2": {
+    "file": "assets/cormorant-garamond-latin-wght-normal-zCNMvjsA.woff2",
+    "src": "node_modules/@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/cormorant-garamond/files/cormorant-garamond-vietnamese-wght-italic.woff2": {
+    "file": "assets/cormorant-garamond-vietnamese-wght-italic-BKkqgBZf.woff2",
+    "src": "node_modules/@fontsource-variable/cormorant-garamond/files/cormorant-garamond-vietnamese-wght-italic.woff2"
+  },
+  "node_modules/@fontsource-variable/cormorant-garamond/files/cormorant-garamond-vietnamese-wght-normal.woff2": {
+    "file": "assets/cormorant-garamond-vietnamese-wght-normal-C-_LVBiv.woff2",
+    "src": "node_modules/@fontsource-variable/cormorant-garamond/files/cormorant-garamond-vietnamese-wght-normal.woff2"
+  },
   "node_modules/@fontsource-variable/hanken-grotesk/files/hanken-grotesk-cyrillic-ext-wght-normal.woff2": {
     "file": "assets/hanken-grotesk-cyrillic-ext-wght-normal-D2edcKhE.woff2",
     "src": "node_modules/@fontsource-variable/hanken-grotesk/files/hanken-grotesk-cyrillic-ext-wght-normal.woff2"
@@ -19,24 +67,29 @@
     "file": "assets/hanken-grotesk-vietnamese-wght-normal-pcuEjCY6.woff2",
     "src": "node_modules/@fontsource-variable/hanken-grotesk/files/hanken-grotesk-vietnamese-wght-normal.woff2"
   },
+  "resources/css/shore.css": {
+    "file": "assets/shore-Bv6i4JEW.css",
+    "src": "resources/css/shore.css",
+    "isEntry": true
+  },
   "resources/css/site.css": {
     "file": "assets/site-BttRtFDC.css",
     "src": "resources/css/site.css",
     "isEntry": true
   },
+  "resources/js/map/index.js": {
+    "file": "assets/map-D6YcTy_F.js",
+    "name": "map",
+    "src": "resources/js/map/index.js",
+    "isDynamicEntry": true
+  },
   "resources/js/site.js": {
-    "file": "assets/site-pa25mJnW.js",
+    "file": "assets/site-DdtEer5i.js",
     "name": "site",
     "src": "resources/js/site.js",
     "isEntry": true,
     "dynamicImports": [
-      "resources/js/tour/index.js"
+      "resources/js/map/index.js"
     ]
-  },
-  "resources/js/tour/index.js": {
-    "file": "assets/tour-BbsHkOVu.js",
-    "name": "tour",
-    "src": "resources/js/tour/index.js",
-    "isDynamicEntry": true
   }
 }

@@ -173,13 +173,15 @@ export function createScene(canvas, { small = false } = {}) {
         glow.uniforms.height.value = height * ratio * 0.62;
     }
 
-    function render(progress, seconds, hourOverride = null) {
+    // `view` replaces the flight path with a camera of its own, for the map.
+    function render(progress, seconds, hourOverride = null, view = null) {
         const { u, hour } = along(progress);
         const still = Math.max(0, 1 - Math.abs(progress - 0.34) * 9);
         curves[0].getPoint(u, camera.position);
         camera.position.x += Math.sin(seconds * 0.5) * 0.06 * (1 - still);
         camera.position.y += Math.sin(seconds * 0.7) * 0.05 * (1 - still);
         curves[1].getPoint(u, look);
+        if (view) { camera.position.copy(view.position); look.copy(view.look); }
         camera.lookAt(look);
         dome.position.copy(camera.position);
         sky.uTime.value = seconds;

@@ -9,16 +9,38 @@ toggle?.addEventListener('click', () => {
     document.body.classList.toggle('menu-open', open);
 });
 
-// The 3D tour is extra. The page is complete without it, and it is only
-// downloaded where it will run well.
-const tour = $('[data-tour]');
+// 3D is extra. The page is complete without it, and it is only downloaded
+// where it will run well.
 const canFly = () => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData) return false;
     try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; }
 };
-if (tour && canFly()) {
-    const load = () => import('./tour/index.js').then(({ startTour }) => startTour(tour)).catch(() => tour.classList.remove('is-live'));
-    document.readyState === 'complete' ? load() : addEventListener('load', load);
+
+// The 3D resort map: loaded when it is close to the screen
+const map = $('[data-map]');
+if (map && canFly()) {
+    new IntersectionObserver((entries, watcher) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        watcher.disconnect();
+        import('./map/index.js').then(({ startMap }) => startMap(map)).catch(() => map.classList.remove('is-live'));
+    }, { rootMargin: '600px' }).observe(map);
+}
+
+// Pictures behind the headline change slowly, with a button to stop them
+const slides = $('[data-slides]');
+if (slides && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const pictures = $$('img', slides);
+    const pause = $('[data-pause]');
+    let at = 0;
+    let paused = false;
+    pause.hidden = false;
+    pause.addEventListener('click', () => { paused = !paused; pause.textContent = paused ? 'Play pictures' : 'Pause pictures'; });
+    setInterval(() => {
+        if (paused || document.hidden) return;
+        pictures[at].classList.remove('is-on');
+        at = (at + 1) % pictures.length;
+        pictures[at].classList.add('is-on');
+    }, 6500);
 }
 
 // Room list on the home page: choosing a room changes the picture beside it
@@ -127,7 +149,7 @@ $$('form[method="post" i]').forEach((form) => form.addEventListener('submit', ()
 }));
 addEventListener('pageshow', () => $$('button[type="submit"]').forEach((b) => { b.disabled = false; }));
 
-// The header is see-through over the tour and solid after it
+// The header is see-through over the opening pictures and solid after them
 const after = $('[data-after-tour]');
 if (after) {
     const paint = () => document.body.classList.toggle('past-tour', after.getBoundingClientRect().top < 90);

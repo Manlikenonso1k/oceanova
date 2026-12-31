@@ -20,10 +20,10 @@
         <meta property="og:url" content="{{ url()->current() }}">
         <meta name="twitter:card" content="summary_large_image">
     @endif
-    <meta name="theme-color" content="#0c0f16">
+    <meta name="theme-color" content="#0f2f38">
     <link rel="icon" type="image/png" href="{{ asset('oceanova-fav-icon.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('oceanova-fav-icon.png') }}">
-    @vite(['resources/css/site.css', 'resources/js/site.js'])
+    @vite(['resources/css/site.css', 'resources/css/shore.css', 'resources/js/site.js'])
     <script type="application/ld+json">{!! json_encode([
         '@context' => 'https://schema.org', '@type' => ['Resort', 'Restaurant'], 'name' => 'Oceanova Beach Resort and Restaurant', 'url' => url('/'),
         'telephone' => config('oceanova.phone'), 'email' => config('oceanova.email'), 'image' => $picture, 'menu' => route('menu'), 'sameAs' => [config('oceanova.instagram')],
@@ -90,6 +90,7 @@
                 </form>
             </div>
         </div>
+        <p class="wordmark" aria-hidden="true">Oceanova</p>
         <small>© {{ date('Y') }} Oceanova Beach Resort and Restaurant. Pictures of the rooms, tents and beach are artist's impressions.</small>
     </footer>
     <a class="btn btn-gold whatsapp" href="{{ config('oceanova.whatsapp') }}" rel="noopener">WhatsApp us</a>

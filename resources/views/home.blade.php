@@ -3,95 +3,105 @@
 @section('body', 'has-tour')
 @section('content')
 @php
-    $stops = [
-        [0, .085, 'tour-dawn', 'h1', 'Wake up beside the sea', 'Rooms, two event tents and a restaurant on the beach at Okun-Ajah, Lagos.', null, null],
-        [.16, .27, 'tour-pool', 'h2', 'Step off the sand, into the pool', 'House guests swim, and breakfast runs from 7am to 10am.', null, null],
-        [.3, .385, 'tour-bedroom', 'h2', 'Sleep with the doors open', 'Single rooms, one bedroom flats and two bedroom flats.', 'rooms', 'Check room dates'],
-        [.42, .505, 'tour-path', 'h2', 'Follow the palms to the party', 'The tents are a short walk from your room.', null, null],
-        [.545, .625, 'tour-restaurant', 'h2', 'The Restaurant Tent', 'Up to 500 people for a dinner, a conference or a reception.', 'tents', 'Check tent dates'],
-        [.665, .745, 'tour-lounge', 'h2', 'The Lounge Tent', 'Low seats, a long bar and up to 500 of your friends.', 'tents', 'Check tent dates'],
-        [.81, .9, 'tour-sunset', 'h2', 'Stay for the sunset', 'Take both tents and the beachfront for a wedding by the water.', 'groups', 'Plan an event'],
-        [.965, 1, 'tour-night', 'h2', 'When would you like to come?', 'Pick your dates and book online.', 'rooms', 'Check dates'],
-    ];
     $pictures = ['single-room' => 'tour-bedroom', 'one-bedroom-flat' => 'tour-terrace', 'two-bedroom-flat' => 'tour-rooms'];
+    $tentOffer = \App\Models\MembershipPlan::discountText('tent_discount');
+    $pins = [
+        ['Rooms and flats', '0,6.6,-6', route('rooms')],
+        ['Pool', '0,.6,7', route('rooms')],
+        ['Restaurant Tent', '40,8,-25', route('tents', ['space' => 'restaurant-tent'])],
+        ['Lounge Tent', '40,6,0', route('tents', ['space' => 'lounge-tent'])],
+        ['Beachfront', '34,1.6,27', route('tents', ['space' => 'both-tents-and-beachfront'])],
+        ['Jetty', '9,1.2,38', route('groups')],
+    ];
 @endphp
 
-<section class="tour" data-tour aria-label="A flight through Oceanova">
-    <div class="tour-stage">
-        <canvas aria-hidden="true"></canvas>
-        @foreach ($stops as $i => [$from, $to, $image, $tag, $title, $text, $link, $button])
-            <div class="chapter" data-from="{{ $from }}" data-to="{{ $to }}">
-                <img src="{{ asset("images/site/$image.webp") }}" width="1600" height="1000" alt="" @if ($i) loading="lazy" @else fetchpriority="high" @endif>
-                <div class="chapter-text">
-                    <{{ $tag }}>{{ $title }}</{{ $tag }}>
-                    <p>{{ $text }}</p>
-                    @if ($link)<a class="btn btn-gold" href="{{ route($link) }}#book">{{ $button }}</a>@endif
-                </div>
-            </div>
+<section class="hero">
+    <div class="hero-pictures" data-slides>
+        @foreach (['tour-dawn', 'tour-pool', 'tour-sunset', 'tour-lounge'] as $picture)
+            <img src="{{ asset("images/site/$picture.webp") }}" width="1600" height="1000" alt="" class="{{ $loop->first ? 'is-on' : '' }}" @if ($loop->first) fetchpriority="high" @else loading="lazy" @endif>
         @endforeach
-        <p class="tour-note">Artist's impression</p>
-        <div class="tour-controls">
-            <button class="btn btn-gold" type="button" data-play aria-pressed="false">Take the tour</button>
-            <div class="hour">
-                <label class="sr" for="hour">Time of day</label>
-                <input id="hour" type="range" min="5" max="22" step="0.05" value="6" data-hour>
-                <output for="hour" data-clock>6:00am</output>
-            </div>
-        </div>
     </div>
+    <h1>Oceanova</h1>
+    <div class="hero-line">
+        <p class="lead">Rooms, two event tents and a restaurant on the beach at Okun-Ajah, Lagos.</p>
+        <button class="hero-pause" type="button" data-pause hidden>Pause pictures</button>
+    </div>
+    <form class="bar stay" action="{{ route('rooms') }}#book" method="get" aria-label="Check room dates">
+        <x-field name="starts_on" label="Check in" type="date" :min="$today" required />
+        <x-field name="ends_on" label="Check out" type="date" :min="$today" required />
+        <x-field name="room" label="Room" :options="$types->pluck('name', 'slug')" />
+        <x-field name="guests" label="Guests" type="number" min="1" max="20" value="2" />
+        <button class="btn" type="submit">Check dates</button>
+    </form>
 </section>
 
-<section class="section split split-wide" data-after-tour>
-    <h2>Swim before breakfast, then dance under a tent at night.</h2>
-    <p class="lead">Oceanova began as a fine dining restaurant in Okun-Ajah. Now you can sleep here, bring your whole team, or take over the beachfront for a wedding.</p>
+<section class="section split" data-after-tour>
+    <div class="stack">
+        <h2>It began with <em>dinner by the sea.</em></h2>
+        <p class="lead">Oceanova opened as a fine dining restaurant in Okun-Ajah. Now you can sleep here, bring your whole team, or take over the beachfront for a wedding.</p>
+        <p class="actions"><a class="btn btn-line" href="{{ route('about') }}">Read our story</a></p>
+    </div>
+    <img src="{{ asset('images/site/dining-room.webp') }}" width="1000" height="1333" loading="lazy" alt="The Oceanova dining room in the evening" style="aspect-ratio:5/4;object-fit:cover;width:100%">
 </section>
 
-<section class="section white" id="rooms">
-    <h2>Rooms and flats</h2>
-    <div class="split split-wide wide" data-switch>
-        <div class="media">
-            @foreach ($types as $type)
-                <figure data-panel="{{ $type->slug }}" @if (! $loop->first) hidden @endif>
-                    <img src="{{ $type->image ? Storage::disk('public')->url($type->image) : asset('images/site/'.($pictures[$type->slug] ?? 'tour-pool').'.webp') }}" width="1600" height="1000" loading="lazy" alt="{{ $type->name }}">
-                    @unless ($type->image)<figcaption class="caption">Artist's impression</figcaption>@endunless
-                </figure>
-            @endforeach
-        </div>
-        <div class="switch">
-            @foreach ($types as $type)
-                <button type="button" data-show="{{ $type->slug }}" aria-pressed="{{ $loop->first ? 'true' : 'false' }}"><span>{{ $type->name }}</span><span class="money">{{ Money::naira($type->price_kobo) }}@if ($type->price_kobo) a night @endif</span></button>
-                <div class="detail" data-panel="{{ $type->slug }}" @if (! $loop->first) hidden @endif>
+<section class="section sand">
+    <h2>Wake up <em>near the water.</em></h2>
+    <div class="cards wide" tabindex="0" role="group" aria-label="Rooms and flats">
+        @foreach ($types as $type)
+            <article class="card">
+                <img src="{{ $type->image ? Storage::disk('public')->url($type->image) : asset('images/site/'.($pictures[$type->slug] ?? 'tour-pool').'.webp') }}" width="1600" height="1000" loading="lazy" alt="{{ $type->name }}{{ $type->image ? '' : ', artist\'s impression' }}">
+                <div>
+                    <h3>{{ $type->name }}</h3>
                     <p>{{ $type->description }}</p>
                     <p class="soft">Sleeps {{ $type->capacity }}. {{ implode('. ', $type->features ?? []) }}.</p>
-                    <p class="actions"><a class="btn" href="{{ route('rooms', ['room' => $type->slug]) }}#book">Choose dates</a></p>
+                    <p class="actions"><span class="money">{{ Money::naira($type->price_kobo) }}@if ($type->price_kobo) a night @endif</span> <a class="btn" href="{{ route('rooms', ['room' => $type->slug]) }}#book">Choose dates</a></p>
                 </div>
-            @endforeach
-        </div>
+            </article>
+        @endforeach
     </div>
+    <p class="caption">Room pictures are artist's impressions.</p>
 </section>
 
-<section class="section dark">
+<svg class="wave sand" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 48c190-52 350 34 610 10s380-54 830 4v28H0Z" fill="#0f2f38" opacity=".45"/><path d="M0 62c230-38 420 24 700 6s460-34 740 2v20H0Z" fill="#0f2f38"/></svg>
+<section class="section dark" style="padding-top:clamp(2rem,5vw,4rem)" data-map>
+    <div class="split split-wide">
+        <h2>Look around <em>before you arrive.</em></h2>
+        <p class="lead"><span class="live-only">Turn the resort with your finger or mouse.</span> Choose a name to see dates and prices.</p>
+    </div>
+    <div class="map-stage wide" style="margin-top:2.5rem">
+        <canvas aria-hidden="true"></canvas>
+        <div class="pins">
+            @foreach ($pins as [$name, $at, $link])<a class="pin" href="{{ $link }}" data-at="{{ $at }}"><b>{{ $name }}</b></a>@endforeach
+        </div>
+    </div>
+    <div class="map-tools">
+        <button class="btn btn-gold" type="button" data-night aria-pressed="false">See it at night</button>
+        <button class="btn btn-line" type="button" data-do="left" aria-label="Turn left">←</button>
+        <button class="btn btn-line" type="button" data-do="right" aria-label="Turn right">→</button>
+        <button class="btn btn-line" type="button" data-do="in" aria-label="Move closer">+</button>
+        <button class="btn btn-line" type="button" data-do="out" aria-label="Move back">−</button>
+    </div>
+    <p class="caption">Artist's impression, not to scale.</p>
+</section>
+
+<section class="section dark" style="padding-top:0">
     <div class="split">
+        <img src="{{ asset('images/site/tour-restaurant.webp') }}" width="1600" height="1000" loading="lazy" alt="Dinner tables in the Restaurant Tent, artist's impression" style="width:100%;aspect-ratio:5/4;object-fit:cover">
         <div>
-            <h2>Two tents, for 20 guests or 1,000</h2>
-            <p class="lead" style="margin-top:1.4rem">Book one tent, or join both and carry on to the sand.@if ($off = \App\Models\MembershipPlan::discountText('tent_discount')) Members get {{ $off }} off.@endif</p>
+            <h2>Two tents, <em>up to 1,000 guests.</em></h2>
+            <p class="lead" style="margin:1.4rem 0">Book one, or join both and carry on to the sand.@if ($tentOffer) Members get {{ $tentOffer }} off.@endif</p>
+            <dl class="rows">
+                @foreach ($spaces as $space)<div><dt>{{ $space->name }}</dt><dd class="money">{{ Money::naira($space->price_kobo) }}@if ($space->price_kobo) a day @endif</dd></div>@endforeach
+            </dl>
             <p class="actions"><a class="btn btn-gold" href="{{ route('tents') }}#book">Check tent dates</a> <a class="btn btn-line" href="{{ route('groups') }}">Ask for a group price</a></p>
         </div>
-        <dl class="rows">
-            @foreach ($spaces as $space)
-                <div><dt>{{ $space->name }}@if ($space->capacity)<br><span class="soft">up to {{ number_format($space->capacity) }} people</span>@endif</dt><dd class="money">{{ Money::naira($space->price_kobo) }}@if ($space->price_kobo) a day @endif</dd></div>
-            @endforeach
-        </dl>
     </div>
-    <figure class="wide" style="margin-top:3.5rem">
-        <img src="{{ asset('images/site/tour-beachfront.webp') }}" width="1600" height="1000" loading="lazy" alt="Rows of white chairs facing the sea at sunset" style="width:100%;aspect-ratio:21/9;object-fit:cover">
-        <figcaption class="caption">The beachfront set for a wedding. Artist's impression.</figcaption>
-    </figure>
 </section>
+<svg class="wave dark" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 48c190-52 350 34 610 10s380-54 830 4v28H0Z" fill="#f7f3ea" opacity=".4"/><path d="M0 62c230-38 420 24 700 6s460-34 740 2v20H0Z" fill="#f7f3ea"/></svg>
 
 <section class="section">
     <div class="split split-wide">
-        <h2>Jollof, lobster and a very good waffle</h2>
+        <h2>Jollof, lobster and <em>a very good waffle.</em></h2>
         <div>
             <p class="lead">Nigerian soups and swallow, a seafood grill, pasta, and a bar that takes its cocktails seriously.</p>
             <p class="actions"><a class="btn" href="{{ route('menu') }}">See the menu</a> <a class="btn btn-line" href="{{ route('reservation') }}">Book a table</a></p>
@@ -104,36 +114,23 @@
     </div>
 </section>
 
-<section class="section dark">
-    <h2>Members pay less, every visit</h2>
+<section class="section sand">
+    <h2>Members pay less, <em>every visit.</em></h2>
     <div class="wide">@include('partials.tiers', ['plans' => $plans])</div>
 </section>
 
-<section class="section white">
-    <h2>Find your way around</h2>
-    <div class="wide">@include('partials.site-map')</div>
-</section>
-
-<section class="section white" style="padding-top:0">
-    <div class="split split-narrow">
-        <div class="stack">
-            <h2>Getting here</h2>
-            <p>{{ config('oceanova.address') }}</p>
-            <p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Oceanova+restaurant+Okun-Ajah+Lagos" rel="noopener">Get directions</a></p>
-            <p><a href="tel:{{ config('oceanova.phone') }}">Call {{ config('oceanova.phone') }}</a></p>
-        </div>
-        @include('partials.map')
+<section class="section white split split-narrow">
+    <div class="stack">
+        <h2>Getting <em>here</em></h2>
+        <p>{{ config('oceanova.address') }}</p>
+        <p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Oceanova+restaurant+Okun-Ajah+Lagos" rel="noopener">Get directions</a></p>
+        <p><a href="tel:{{ config('oceanova.phone') }}">Call {{ config('oceanova.phone') }}</a></p>
     </div>
+    @include('partials.map')
 </section>
 
-<section class="section" style="padding-top:var(--gap)">
-    <h2>When would you like to come?</h2>
-    <form class="bar wide" action="{{ route('rooms') }}#book" method="get">
-        <x-field name="starts_on" label="Check in" type="date" :min="$today" required />
-        <x-field name="ends_on" label="Check out" type="date" :min="$today" required />
-        <x-field name="room" label="Room" :options="$types->pluck('name', 'slug')" />
-        <x-field name="guests" label="Guests" type="number" min="1" max="20" value="2" />
-        <button class="btn" type="submit">Check dates</button>
-    </form>
+<section class="section dark closing">
+    <h2>The tide is in. <em>Come and stay.</em></h2>
+    <p class="actions"><a class="btn btn-gold" href="{{ route('rooms') }}#book">Check room dates</a> <a class="btn btn-line" href="{{ route('tents') }}#book">Check tent dates</a></p>
 </section>
 @endsection
