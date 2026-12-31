@@ -5,8 +5,28 @@ on:
     branches:
       - main
 
+# One deployment at a time.
+concurrency: deploy
+
+permissions:
+  contents: read
+
 jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+      - run: composer install --no-interaction --prefer-dist --no-progress
+      - run: cp .env.example .env && php artisan key:generate
+      - run: php artisan test
+
   deploy:
+    needs: test
     runs-on: ubuntu-latest
 
     steps:
@@ -25,4 +45,14 @@ jobs:
             set -e
             # An empty path would otherwise pull in the wrong folder.
             cd "${DEPLOY_PATH:?Add the DEPLOY_PATH secret in GitHub}"
+            before=$(git rev-parse HEAD)
             git pull origin main
+            if ! git diff --quiet "$before" HEAD -- composer.lock; then
+              composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
+            fi
+            php artisan optimize:clear
+            php artisan db:backup
+            php artisan migrate --force
+            php artisan db:seed --class=ResortSeeder --force
+      - name: Check that the site answers
+        run: curl -fsS --retry 3 --retry-delay 5 -o /dev/null https://oceanova.ng/up
