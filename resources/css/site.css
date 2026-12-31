@@ -250,4 +250,6 @@ details.more[open] { padding-bottom: 1.4rem; }
 .has-tour:not(.past-tour) .whatsapp { display: none; }
 /* It would sit on top of the pay button here. The footer has the same link. */
 body:has(.side) .whatsapp { display: none; }
+/* On a phone it would cover the tour buttons. */
+@media (max-width: 40rem) { .has-tour .whatsapp { display: none; } }
 @media print { .top, .foot, .whatsapp, .actions, .flash { max-width: none; display: none; } }
