@@ -1,0 +1,28 @@
+name: Deploy to Hostinger
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@v1
+        env:
+          # The repository is public, so the server path is a secret too.
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+        with:
+          host: ${{ secrets.HOST }}
+          username: ${{ secrets.USERNAME }}
+          key: ${{ secrets.SSH_KEY }}
+          port: ${{ secrets.PORT }}
+          envs: DEPLOY_PATH
+          script: |
+            set -e
+            # An empty path would otherwise pull in the wrong folder.
+            cd "${DEPLOY_PATH:?Add the DEPLOY_PATH secret in GitHub}"
+            git pull origin main
