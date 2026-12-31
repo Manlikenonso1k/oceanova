@@ -40,7 +40,10 @@ h1 em, h2 em { font-weight: 480; color: #8a6424; }
 .dish h3 { font-size: 1.4rem; }
 .menu-jump a { border-radius: 99px; }
 .sand { background: var(--sand); }
-.section.sand { padding-top: var(--gap); }
+/* Beats the rule in site.css that closes the gap between plain sections. */
+.section.sand { padding-top: var(--gap) !important; }
+.foot .join { gap: .5rem; }
+.foot .join input { border-radius: 99px; padding-inline: 1.2rem; }
 .wave { display: block; width: 100%; height: clamp(2.5rem, 6vw, 5.5rem); margin-bottom: -1px; }
 .wordmark { max-width: none; margin-top: 3rem; font: 500 clamp(5rem, 23vw, 24rem)/.8 'Cormorant Garamond Variable', serif; text-align: center; color: var(--ink-2); overflow: hidden; user-select: none; }
 .foot small { margin-top: 0; }
