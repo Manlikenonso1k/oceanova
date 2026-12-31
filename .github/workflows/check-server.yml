@@ -42,6 +42,25 @@ jobs:
           done
           # DEPLOY_PATH may be missing: the next step then looks for the folder.
           [ -n "$HOST" ] && [ -n "$USERNAME" ] && [ -n "$SSH_KEY" ]
+      - name: Does the server answer?
+        env:
+          HOST: ${{ secrets.HOST }}
+          USERNAME: ${{ secrets.USERNAME }}
+          SSH_KEY: ${{ secrets.SSH_KEY }}
+          PORT: ${{ secrets.PORT }}
+        run: |
+          is() { if "${@:2}" >/dev/null 2>&1; then echo "$1: yes"; else echo "$1: NO"; fi; }
+          is "HOST has no spaces, http or slash" bash -c '[[ "$HOST" =~ ^[A-Za-z0-9.:-]+$ ]]'
+          is "HOST is an IP address" bash -c '[[ "$HOST" =~ ^[0-9]+(\.[0-9]+){3}$ ]]'
+          is "HOST can be looked up" getent hosts "$HOST"
+          is "PORT is only digits" bash -c '[[ "$PORT" =~ ^[0-9]+$ ]]'
+          is "PORT is the usual Hostinger SSH port" [ "$PORT" = 65002 ]
+          is "USERNAME is one plain word" bash -c '[[ "$USERNAME" =~ ^[A-Za-z0-9_.-]+$ ]]'
+          is "SSH_KEY is a private key" bash -c '[[ "$SSH_KEY" == *"PRIVATE KEY-----"*"-----END"* ]]'
+          is "SSH_KEY opens without a passphrase" bash -c 'umask 077; printf "%s\n" "$SSH_KEY" | tr -d "\r" > "$RUNNER_TEMP/k"; ssh-keygen -y -P "" -f "$RUNNER_TEMP/k"; r=$?; rm -f "$RUNNER_TEMP/k"; exit $r'
+          is "Answers on PORT" timeout 8 bash -c '</dev/tcp/$HOST/$PORT'
+          is "Answers on the usual Hostinger SSH port" timeout 8 bash -c '</dev/tcp/$HOST/65002'
+          is "Answers as a website" timeout 8 bash -c '</dev/tcp/$HOST/443'
       - name: Look at the server
         uses: appleboy/ssh-action@v1
         env:
