@@ -25,6 +25,8 @@ class RoleAndPermissionSeeder extends Seeder
             'general_manager',
             'general_order_person',
             'barman',
+            'front_desk',
+            'gate',
         ] as $role) {
             $roleClass::findOrCreate($role);
         }

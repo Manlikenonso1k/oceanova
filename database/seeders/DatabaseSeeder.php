@@ -14,6 +14,7 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call(RoleAndPermissionSeeder::class);
+        $this->call(ResortSeeder::class);
         $this->call(MenuCatalogSeeder::class);
         $this->call(IngredientSeeder::class);
         $this->call(BarInventorySeeder::class);

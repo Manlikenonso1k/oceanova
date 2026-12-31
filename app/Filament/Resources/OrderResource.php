@@ -102,6 +102,13 @@ class OrderResource extends Resource
                 ->maxLength(1000)
                 ->columnSpanFull(),
 
+            Forms\Components\TextInput::make('member_code')
+                ->label('Member number or card')
+                ->maxLength(60)
+                ->helperText(fn (?Order $record): string => $record?->discount_percent
+                    ? "{$record->discount_percent}% member discount is already applied."
+                    : 'Type the number or tap the card. The discount is taken off when you save.'),
+
             Forms\Components\TextInput::make('total_price')
                 ->numeric()
                 ->prefix('₦')

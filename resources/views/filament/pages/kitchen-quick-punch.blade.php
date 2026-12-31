@@ -95,6 +95,10 @@
                 <x-filament::input.wrapper>
                     <textarea wire:model.live="notes" rows="2" class="fi-input block w-full border-0 bg-transparent px-0 py-1.5 text-sm text-slate-100 ring-0 focus:ring-0" placeholder="Optional kitchen note"></textarea>
                 </x-filament::input.wrapper>
+
+                <x-filament::input.wrapper>
+                    <x-filament::input type="text" wire:model="memberCode" placeholder="Member number or card (for the discount)" class="text-white" />
+                </x-filament::input.wrapper>
             </div>
 
             <div class="max-h-80 space-y-2 overflow-y-auto kqp-scrollbar">

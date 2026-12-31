@@ -27,4 +27,16 @@ class NewsletterController extends Controller
 
         return back()->with('success', 'Thanks for subscribing to Oceanova updates.');
     }
+
+    /** Mail scanners open links by themselves, so leaving needs a button press. */
+    public function unsubscribe(Request $request, int $subscriber)
+    {
+        if ($request->isMethod('post')) {
+            NewsletterSubscriber::query()->whereKey($subscriber)->delete();
+
+            return redirect()->route('home')->with('success', 'You will not get any more offers by email.');
+        }
+
+        return view('unsubscribe');
+    }
 }

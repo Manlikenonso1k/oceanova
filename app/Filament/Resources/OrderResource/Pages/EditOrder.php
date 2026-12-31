@@ -6,6 +6,7 @@ use App\Filament\Resources\OrderResource;
 use App\Models\Meal;
 use App\Models\Order;
 use App\Services\InventoryService;
+use App\Services\MemberDiscountService;
 use Filament\Actions;
 use Filament\Resources\Pages\EditRecord;
 use Illuminate\Database\Eloquent\Model;
@@ -27,10 +28,15 @@ class EditOrder extends EditRecord
         [$normalizedItems, $total] = $this->normalizeItems($data['items'] ?? []);
 
         $data['items'] = $normalizedItems;
-        $data['total'] = $total;
-        $data['total_price'] = $total;
+        $code = $data['member_code'] ?? null;
+        unset($data['member_code']);
 
-        return $data;
+        // A discount already given stays, even if the membership ends later.
+        $discount = app(MemberDiscountService::class);
+
+        return [...$data, ...(filled($code)
+            ? $discount->forOrder($total, $code)
+            : $discount->apply($total, $this->record->membership_id, (int) $this->record->discount_percent))];
     }
 
     protected function handleRecordUpdate(Model $record, array $data): Model

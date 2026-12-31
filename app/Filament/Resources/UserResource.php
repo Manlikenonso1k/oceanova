@@ -129,6 +129,8 @@ class UserResource extends Resource
             'morithos_manager' => 'Morithos Manager',
             'oceanova_manager' => 'Oceanova Manager',
             'cleaning_lead' => 'Cleaning Lead',
+            'front_desk' => 'Front Desk (rooms, tents, members)',
+            'gate' => 'Gate (card checks only)',
         ];
     }
 }

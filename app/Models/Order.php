@@ -20,6 +20,9 @@ class Order extends Model
         'status',
         'notes',
         'items',
+        'membership_id',
+        'discount_percent',
+        'discount_amount',
     ];
 
     protected $casts = [
@@ -27,6 +30,11 @@ class Order extends Model
         'total_price' => 'decimal:2',
         'items' => 'array',
     ];
+
+    public function membership(): BelongsTo
+    {
+        return $this->belongsTo(Membership::class);
+    }
 
     public function waiter(): BelongsTo
     {

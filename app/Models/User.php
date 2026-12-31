@@ -85,6 +85,8 @@ class User extends Authenticatable implements FilamentUser
             'oceanova_manager',
             'cleaning_lead',
             'barman',
+            'front_desk',
+            'gate',
         ], true);
     }
 

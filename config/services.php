@@ -35,4 +35,14 @@ return [
         ],
     ],
 
+    'tgipay' => [
+        'integration_key' => env('TGIPAY_INTEGRATION_KEY'),
+        'base_url' => env('TGIPAY_BASE_URL', 'https://integration-service.tgipay.com/integration/api/v1'),
+    ],
+
+    'paystack' => [
+        'secret_key' => env('PAYSTACK_SECRET_KEY'),
+        'base_url' => env('PAYSTACK_PAYMENT_URL', 'https://api.paystack.co'),
+    ],
+
 ];

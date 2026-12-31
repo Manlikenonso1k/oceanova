@@ -6,6 +6,7 @@ use App\Filament\Resources\OrderResource;
 use App\Models\Meal;
 use App\Models\Order;
 use App\Services\InventoryService;
+use App\Services\MemberDiscountService;
 use Filament\Resources\Pages\CreateRecord;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
@@ -21,10 +22,10 @@ class CreateOrder extends CreateRecord
         $data['items'] = $normalizedItems;
         $data['waiter_id'] = $data['waiter_id'] ?? auth()->id();
         $data['table_number'] = (string) ($data['table_number'] ?? '');
-        $data['total'] = $total;
-        $data['total_price'] = $total;
+        $code = $data['member_code'] ?? null;
+        unset($data['member_code']);
 
-        return $data;
+        return [...$data, ...app(MemberDiscountService::class)->forOrder($total, $code)];
     }
 
     protected function handleRecordCreation(array $data): Model

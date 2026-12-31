@@ -5,12 +5,14 @@ namespace App\Filament\Pages;
 use App\Models\Meal;
 use App\Models\Order;
 use App\Services\InventoryService;
+use App\Services\MemberDiscountService;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 
 class KitchenQuickPunch extends Page
 {
@@ -29,6 +31,8 @@ class KitchenQuickPunch extends Page
     public string $tableNumber = '';
 
     public string $notes = '';
+
+    public string $memberCode = '';
 
     /** @var array<int, array{meal_id:int,name:string,price:float,quantity:int,subtotal:float,category:string}> */
     public array $cartItems = [];
@@ -116,9 +120,14 @@ class KitchenQuickPunch extends Page
             return;
         }
 
-        $total = $this->getCartTotal();
+        try {
+            $totals = app(MemberDiscountService::class)->forOrder($this->getCartTotal(), $this->memberCode);
+        } catch (ValidationException $e) {
+            Notification::make()->title($e->getMessage())->danger()->send();
+            return;
+        }
 
-        DB::transaction(function () use ($table, $total): void {
+        DB::transaction(function () use ($table, $totals): void {
             $items = collect(array_values($this->cartItems))
                 ->map(fn (array $item): array => [
                     'meal_id' => (int) $item['meal_id'],
@@ -138,8 +147,7 @@ class KitchenQuickPunch extends Page
                 'status' => 'pending',
                 'notes' => trim($this->notes) !== '' ? trim($this->notes) : null,
                 'items' => $items,
-                'total' => $total,
-                'total_price' => $total,
+                ...$totals,
             ]);
 
             $order->orderItems()->createMany($items);
@@ -149,8 +157,10 @@ class KitchenQuickPunch extends Page
 
         $this->cartItems = [];
         $this->notes = '';
+        $this->memberCode = '';
 
-        Notification::make()->title('Order sent to kitchen queue.')->success()->send();
+        Notification::make()->title('Order sent to kitchen queue.')
+            ->body($totals['discount_percent'] ? "{$totals['discount_percent']}% member discount. To pay: ₦".number_format($totals['total'], 2) : null)->success()->send();
     }
 
     public function getGroupedMealsProperty(): array
