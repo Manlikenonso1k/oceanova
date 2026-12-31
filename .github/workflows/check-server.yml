@@ -1,0 +1,69 @@
+name: Check server connection
+
+# Looks at the server and changes nothing. The log is public, so it prints
+# only short answers: no paths, file names or settings.
+on:
+  push:
+    branches:
+      - claude/great-cannon-764bo4
+    paths:
+      - .github/workflows/check-server.yml
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+      - run: composer install --no-interaction --prefer-dist --no-progress
+      - run: cp .env.example .env && php artisan key:generate
+      - run: php artisan test
+
+  connect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Are the secrets filled in?
+        env:
+          HOST: ${{ secrets.HOST }}
+          USERNAME: ${{ secrets.USERNAME }}
+          SSH_KEY: ${{ secrets.SSH_KEY }}
+          PORT: ${{ secrets.PORT }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+        run: |
+          missing=0
+          for name in HOST USERNAME SSH_KEY PORT DEPLOY_PATH; do
+            if [ -n "${!name}" ]; then echo "$name: set"; else echo "$name: MISSING"; missing=1; fi
+          done
+          exit $missing
+      - name: Look at the server
+        uses: appleboy/ssh-action@v1
+        env:
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+        with:
+          host: ${{ secrets.HOST }}
+          username: ${{ secrets.USERNAME }}
+          key: ${{ secrets.SSH_KEY }}
+          port: ${{ secrets.PORT }}
+          envs: DEPLOY_PATH
+          script: |
+            echo "connected: yes"
+            cd "$DEPLOY_PATH" 2>/dev/null || { echo "folder found: NO"; exit 1; }
+            echo "folder found: yes"
+            yes_no() { if "$@" >/dev/null 2>&1; then echo yes; else echo NO; fi; }
+            echo "laravel app: $(yes_no test -f artisan)"
+            echo "git copy: $(yes_no git rev-parse HEAD)"
+            echo "branch: $(git rev-parse --abbrev-ref HEAD 2>/dev/null)"
+            echo "can read github: $(yes_no env GIT_TERMINAL_PROMPT=0 git ls-remote origin main)"
+            echo "changed files on server: $(git status --porcelain --untracked-files=no 2>/dev/null | wc -l)"
+            echo "untracked files on server: $(git status --porcelain 2>/dev/null | grep -c '^??')"
+            echo "php: $(php -r 'echo PHP_MAJOR_VERSION.".".PHP_MINOR_VERSION;' 2>/dev/null)"
+            echo "composer: $(yes_no command -v composer)"
+            echo "mysqldump: $(yes_no command -v mysqldump)"
+            echo "app starts and reaches database: $(yes_no php artisan migrate:status)"
+            echo "cron job: $(crontab -l 2>/dev/null | grep -q schedule:run && echo yes || echo 'not visible here')"
